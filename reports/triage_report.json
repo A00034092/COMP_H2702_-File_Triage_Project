@@ -1,0 +1,190 @@
+{
+    "run": {
+        "generated": "2026-11-27 17:27:57",
+        "target_folder": "data",
+        "reference_file": "data/hashes_reference.csv",
+        "reference_hashes_loaded": 2,
+        "reference_rows_rejected": 0,
+        "plugins": [
+            "File Type Check",
+            "MD5 Hash",
+            "YARA Rule Scan"
+        ]
+    },
+    "status_counts": {
+        "UNKNOWN": 2,
+        "KNOWN": 3
+    },
+    "priority_counts": {
+        "MEDIUM": 2,
+        "LOW": 3
+    },
+    "duplicate_groups": {
+        "0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad": [
+            "sample_a.txt",
+            "sample_b.txt"
+        ]
+    },
+    "files": [
+        {
+            "filename": "sample_c.txt",
+            "extension": ".txt",
+            "size_bytes": 154,
+            "last_modified": "2026-11-22 12:58:49",
+            "sha256": "776e6bb134664392f337a18cbb3757a8a9d35a43c874b14334d77fb0e6cc359a",
+            "status": "UNKNOWN",
+            "label": "No reference match",
+            "findings": [
+                {
+                    "plugin": "File Type Check",
+                    "severity": "INFO",
+                    "message": "Content is plain text"
+                },
+                {
+                    "plugin": "MD5 Hash",
+                    "severity": "INFO",
+                    "message": "MD5 9c66619a8c1328da89429332f7688ca6 (legacy hash, for lookups only)"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "INFO",
+                    "message": "Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "LOW",
+                    "message": "Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy"
+                }
+            ],
+            "risk_score": 3,
+            "priority": "MEDIUM",
+            "analyst_note": "Not in the reference list - review it; UNKNOWN does not mean malicious; content resembles a known file, so it may be a modified copy"
+        },
+        {
+            "filename": "sample_e.bin",
+            "extension": ".bin",
+            "size_bytes": 537,
+            "last_modified": "2026-11-22 12:58:49",
+            "sha256": "7676611ef9c01f00a97c51181218c37628753ede5705692a3dad54eb68c11450",
+            "status": "UNKNOWN",
+            "label": "No reference match",
+            "findings": [
+                {
+                    "plugin": "File Type Check",
+                    "severity": "INFO",
+                    "message": "Binary data with no recognised file signature"
+                },
+                {
+                    "plugin": "MD5 Hash",
+                    "severity": "INFO",
+                    "message": "MD5 2c4dcf02261e9dbab027eb37ed9ed2fe (legacy hash, for lookups only)"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "INFO",
+                    "message": "Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker"
+                }
+            ],
+            "risk_score": 2,
+            "priority": "MEDIUM",
+            "analyst_note": "Not in the reference list - review it; UNKNOWN does not mean malicious"
+        },
+        {
+            "filename": "sample_a.txt",
+            "extension": ".txt",
+            "size_bytes": 153,
+            "last_modified": "2026-11-22 12:58:49",
+            "sha256": "0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad",
+            "status": "KNOWN",
+            "label": "Known Baseline Text",
+            "findings": [
+                {
+                    "plugin": "File Type Check",
+                    "severity": "INFO",
+                    "message": "Content is plain text"
+                },
+                {
+                    "plugin": "MD5 Hash",
+                    "severity": "INFO",
+                    "message": "MD5 c249d368f16fc8c84254c3d04e9bb3bb (legacy hash, for lookups only)"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "INFO",
+                    "message": "Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "LOW",
+                    "message": "Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy"
+                }
+            ],
+            "risk_score": 1,
+            "priority": "LOW",
+            "analyst_note": "Identical to reference sample 'Known Baseline Text'; same content as sample_b.txt"
+        },
+        {
+            "filename": "sample_b.txt",
+            "extension": ".txt",
+            "size_bytes": 153,
+            "last_modified": "2026-11-22 12:58:49",
+            "sha256": "0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad",
+            "status": "KNOWN",
+            "label": "Known Baseline Text",
+            "findings": [
+                {
+                    "plugin": "File Type Check",
+                    "severity": "INFO",
+                    "message": "Content is plain text"
+                },
+                {
+                    "plugin": "MD5 Hash",
+                    "severity": "INFO",
+                    "message": "MD5 c249d368f16fc8c84254c3d04e9bb3bb (legacy hash, for lookups only)"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "INFO",
+                    "message": "Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "LOW",
+                    "message": "Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy"
+                }
+            ],
+            "risk_score": 1,
+            "priority": "LOW",
+            "analyst_note": "Identical to reference sample 'Known Baseline Text'; same content as sample_a.txt"
+        },
+        {
+            "filename": "sample_d.bin",
+            "extension": ".bin",
+            "size_bytes": 2048,
+            "last_modified": "2026-11-22 12:58:49",
+            "sha256": "ebdf6e5999be272c66881adf12358e341385ec8f291cecaf293af9fb8b166c54",
+            "status": "KNOWN",
+            "label": "Known Baseline Binary",
+            "findings": [
+                {
+                    "plugin": "File Type Check",
+                    "severity": "INFO",
+                    "message": "Binary data with no recognised file signature"
+                },
+                {
+                    "plugin": "MD5 Hash",
+                    "severity": "INFO",
+                    "message": "MD5 e62a67c5b476dacf6149e487ccc3b42f (legacy hash, for lookups only)"
+                },
+                {
+                    "plugin": "YARA Rule Scan",
+                    "severity": "INFO",
+                    "message": "No YARA rule matched"
+                }
+            ],
+            "risk_score": 0,
+            "priority": "LOW",
+            "analyst_note": "Identical to reference sample 'Known Baseline Binary'"
+        }
+    ]
+}

@@ -1,0 +1,1 @@
+IT security newsletter: never paste PowerShell commands that use Invoke-WebRequest from unknown emails.

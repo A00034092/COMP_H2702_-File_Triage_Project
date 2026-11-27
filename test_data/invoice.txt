@@ -1,0 +1,2 @@
+MZ
+This harmless teaching file only imitates the first two bytes of a Windows executable.

@@ -1,0 +1,87 @@
+==========================================================================================
+COMP H2702 - FILE TRIAGE & HASH ANALYSIS REPORT
+==========================================================================================
+Generated: 2026-11-27 17:27:57
+Target folder: data
+Reference file: data/hashes_reference.csv (valid hashes: 2, rejected rows: 0)
+Plugins: ['File Type Check', 'MD5 Hash', 'YARA Rule Scan']
+Files analysed: 5 | KNOWN 3 | UNKNOWN 2 | ERROR 0
+Review priority: HIGH 0 | MEDIUM 2 | LOW 3
+
+------------------------------------------------------------------------------------------
+RANKED FILE RESULTS (highest priority first)
+------------------------------------------------------------------------------------------
+[MEDIUM] sample_c.txt
+    Extension: .txt
+    Size (bytes): 154
+    Modified: 2026-11-22 12:58:49
+    SHA-256: 776e6bb134664392f337a18cbb3757a8a9d35a43c874b14334d77fb0e6cc359a
+    Status: UNKNOWN - No reference match
+    Finding: [INFO] File Type Check: Content is plain text
+    Finding: [INFO] MD5 Hash: MD5 9c66619a8c1328da89429332f7688ca6 (legacy hash, for lookups only)
+    Finding: [INFO] YARA Rule Scan: Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker
+    Finding: [LOW] YARA Rule Scan: Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy
+    Analyst note: Not in the reference list - review it; UNKNOWN does not mean malicious; content resembles a known file, so it may be a modified copy
+
+[MEDIUM] sample_e.bin
+    Extension: .bin
+    Size (bytes): 537
+    Modified: 2026-11-22 12:58:49
+    SHA-256: 7676611ef9c01f00a97c51181218c37628753ede5705692a3dad54eb68c11450
+    Status: UNKNOWN - No reference match
+    Finding: [INFO] File Type Check: Binary data with no recognised file signature
+    Finding: [INFO] MD5 Hash: MD5 2c4dcf02261e9dbab027eb37ed9ed2fe (legacy hash, for lookups only)
+    Finding: [INFO] YARA Rule Scan: Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker
+    Analyst note: Not in the reference list - review it; UNKNOWN does not mean malicious
+
+[LOW] sample_a.txt
+    Extension: .txt
+    Size (bytes): 153
+    Modified: 2026-11-22 12:58:49
+    SHA-256: 0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad
+    Status: KNOWN - Known Baseline Text
+    Finding: [INFO] File Type Check: Content is plain text
+    Finding: [INFO] MD5 Hash: MD5 c249d368f16fc8c84254c3d04e9bb3bb (legacy hash, for lookups only)
+    Finding: [INFO] YARA Rule Scan: Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker
+    Finding: [LOW] YARA Rule Scan: Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy
+    Analyst note: Identical to reference sample 'Known Baseline Text'; same content as sample_b.txt
+
+[LOW] sample_b.txt
+    Extension: .txt
+    Size (bytes): 153
+    Modified: 2026-11-22 12:58:49
+    SHA-256: 0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad
+    Status: KNOWN - Known Baseline Text
+    Finding: [INFO] File Type Check: Content is plain text
+    Finding: [INFO] MD5 Hash: MD5 c249d368f16fc8c84254c3d04e9bb3bb (legacy hash, for lookups only)
+    Finding: [INFO] YARA Rule Scan: Rule Course_Teaching_Sample: Contains the COMP H2702 synthetic teaching-sample marker
+    Finding: [LOW] YARA Rule Scan: Rule Baseline_Text_Template: Same text template as the known baseline file - possibly a modified copy
+    Analyst note: Identical to reference sample 'Known Baseline Text'; same content as sample_a.txt
+
+[LOW] sample_d.bin
+    Extension: .bin
+    Size (bytes): 2048
+    Modified: 2026-11-22 12:58:49
+    SHA-256: ebdf6e5999be272c66881adf12358e341385ec8f291cecaf293af9fb8b166c54
+    Status: KNOWN - Known Baseline Binary
+    Finding: [INFO] File Type Check: Binary data with no recognised file signature
+    Finding: [INFO] MD5 Hash: MD5 e62a67c5b476dacf6149e487ccc3b42f (legacy hash, for lookups only)
+    Finding: [INFO] YARA Rule Scan: No YARA rule matched
+    Analyst note: Identical to reference sample 'Known Baseline Binary'
+
+------------------------------------------------------------------------------------------
+DUPLICATE CONTENT (same SHA-256, different filenames)
+------------------------------------------------------------------------------------------
+2 files share 0682153a5a559dbbb265e02db83455d4f8ae7a0121643439055280d289c437ad
+    ['sample_a.txt', 'sample_b.txt']
+
+------------------------------------------------------------------------------------------
+HOW TO READ THESE RESULTS
+------------------------------------------------------------------------------------------
+KNOWN means the file is byte-for-byte identical to a reference sample. It proves identity,
+not safety: a known tool can still be misused, and the reference list is only as good as its source.
+UNKNOWN means the hash is not in the reference list. It is not evidence of malicious intent;
+even a one-byte change produces a completely different SHA-256 (avalanche effect).
+Duplicate groups reveal identical content hidden behind different filenames.
+Plugin findings (file type, YARA) are indicators that need human context, not verdicts.
+==========================================================================================
